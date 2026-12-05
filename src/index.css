@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* background color of mist */
+/* main accent colors = shades of lime and cyan */
+/* main text color = amber 50*/
+
+body {
+    background-color: oklch(27.5% 0.011 216.9);
+}
