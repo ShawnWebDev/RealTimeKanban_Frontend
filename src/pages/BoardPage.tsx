@@ -1,31 +1,34 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import BoardHead from "../components/BoardHead";
 import PhaseCol from "../components/PhaseCol";
 import type { Card, Column } from "../types/boardTypes";
-import { mockCards, mockColumns } from "../mockdata";
+import { mockColumns } from "../mockdata";
 
 export default function BoardPage() {
   const [columns, setColumns] = useState<Column[]>(mockColumns);
-  const [cards, setCards] = useState<Card[]>(mockCards);
 
   const handleAddColumn = () => {
     const newCol: Column = {
       id: crypto.randomUUID(),
       title: "New Phase",
+      cards: [],
     };
     setColumns((prevCols) => [...prevCols, newCol]);
   };
 
-  const handleAddTask = (colId: string) => {
-    console.log("col id:", colId);
+  const handleAddTask = useCallback((colId: string) => {
     const newCard: Card = {
       id: crypto.randomUUID(),
       title: "New Card",
-      description: "",
-      columnId: colId,
+      description: "Add task description",
     };
-    setCards((prevCards) => [...prevCards, newCard]);
-  };
+    // setting column with new card only, other columns are the same object.
+    setColumns((prev) =>
+      prev.map((col) =>
+        col.id === colId ? { ...col, cards: [...col.cards, newCard] } : col,
+      ),
+    );
+  }, []);
 
   return (
     <div className="flex flex-col gap-5 p-5">
@@ -37,7 +40,6 @@ export default function BoardPage() {
             key={col.id}
             index={idx}
             column={col}
-            cards={cards.filter((card) => card.columnId === col.id)}
             onAddTask={handleAddTask}
           />
         ))}
