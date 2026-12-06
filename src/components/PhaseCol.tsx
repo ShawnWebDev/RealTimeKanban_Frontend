@@ -4,12 +4,12 @@ import type { Column } from "../types/boardTypes";
 import MainButton from "./MainButton";
 
 interface ColumnProps {
-  index: number;
+  isFirstPhase: boolean;
   column: Column;
   onAddTask: (id: string) => void;
 }
 
-function PhaseCol({ index, column, onAddTask }: ColumnProps) {
+function PhaseCol({ isFirstPhase, column, onAddTask }: ColumnProps) {
   return (
     <div className="flex flex-col gap-5 border border-cyan-700 p-1.5 rounded-md">
       <h2 className="border-b text-xl">{column.title}</h2>
@@ -18,7 +18,7 @@ function PhaseCol({ index, column, onAddTask }: ColumnProps) {
           <TaskCard key={card.id} card={card} />
         ))}
       </div>
-      {index === 0 && (
+      {isFirstPhase && (
         <MainButton action={() => onAddTask(column.id)}>
           + New Card +
         </MainButton>

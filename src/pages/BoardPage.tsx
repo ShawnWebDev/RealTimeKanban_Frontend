@@ -1,20 +1,20 @@
-import { useCallback, useState } from "react";
 import BoardHead from "../components/BoardHead";
-import PhaseCol from "../components/PhaseCol";
-import type { Card, Column } from "../types/boardTypes";
+import ColumnContainer from "../components/ColumnContainer";
+import { useState, useCallback } from "react";
 import { mockColumns } from "../mockdata";
+import type { Column, Card } from "../types/boardTypes";
 
 export default function BoardPage() {
   const [columns, setColumns] = useState<Column[]>(mockColumns);
 
-  const handleAddColumn = () => {
+  const handleAddColumn = useCallback(() => {
     const newCol: Column = {
       id: crypto.randomUUID(),
       title: "New Phase",
       cards: [],
     };
     setColumns((prevCols) => [...prevCols, newCol]);
-  };
+  }, []);
 
   const handleAddTask = useCallback((colId: string) => {
     const newCard: Card = {
@@ -33,17 +33,7 @@ export default function BoardPage() {
   return (
     <div className="flex flex-col gap-5 p-5">
       <BoardHead onAddColumn={handleAddColumn} />
-      {/* grid that fills in next row when space runs out */}
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(20rem,100%),1fr))] xl:gap-5 sm:gap-2.5">
-        {columns.map((col, idx) => (
-          <PhaseCol
-            key={col.id}
-            index={idx}
-            column={col}
-            onAddTask={handleAddTask}
-          />
-        ))}
-      </div>
+      <ColumnContainer columns={columns} handleAddTask={handleAddTask} />
     </div>
   );
 }

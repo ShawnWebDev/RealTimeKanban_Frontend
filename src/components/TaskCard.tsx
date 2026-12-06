@@ -1,10 +1,11 @@
 import type { Card } from "../types/boardTypes";
+import React from "react";
 
 interface CardProps {
   card: Card;
 }
 
-export default function TaskCard({ card }: CardProps) {
+function TaskCard({ card }: CardProps) {
   return (
     <div className="border rounded-md p-1.5">
       <header>
@@ -15,3 +16,5 @@ export default function TaskCard({ card }: CardProps) {
     </div>
   );
 }
+
+export default React.memo(TaskCard);
