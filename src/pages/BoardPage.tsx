@@ -22,7 +22,7 @@ export default function BoardPage() {
       title: "New Card",
       description: "Add task description",
     };
-    // setting column with new card only, other columns are the same object.
+    // setting column with new card only, other columns are referencing the same object so they dont re-render.
     setColumns((prev) =>
       prev.map((col) =>
         col.id === colId ? { ...col, cards: [...col.cards, newCard] } : col,
@@ -30,10 +30,24 @@ export default function BoardPage() {
     );
   }, []);
 
+  const handleDeleteTask = useCallback((cardId: string, colId: string) => {
+    setColumns((prev) =>
+      prev.map((col) =>
+        col.id === colId
+          ? { ...col, cards: col.cards.filter((card) => card.id !== cardId) }
+          : col,
+      ),
+    );
+  }, []);
+
   return (
     <div className="flex flex-col gap-5 p-5">
       <BoardHead onAddColumn={handleAddColumn} />
-      <ColumnContainer columns={columns} handleAddTask={handleAddTask} />
+      <ColumnContainer
+        columns={columns}
+        handleAddTask={handleAddTask}
+        handleDeleteTask={handleDeleteTask}
+      />
     </div>
   );
 }
