@@ -46,10 +46,14 @@ export default function ColumnContainer({ boardId }: ColumnContainerProps) {
     );
   }, []);
 
+  const handleDeleteColumn = useCallback((colId: string) => {
+    setColumns((prev) => prev.filter((col) => colId !== col.id));
+  }, []);
+
   return (
     <>
       <MainButton action={handleAddColumn} classes="border-lime-500">
-        + New Phase +
+        + Add New Phase +
       </MainButton>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(20rem,100%),1fr))] xl:gap-5 sm:gap-2.5">
         {columns.map((col, idx) => (
@@ -59,6 +63,7 @@ export default function ColumnContainer({ boardId }: ColumnContainerProps) {
             column={col}
             onAddTask={handleAddTask}
             onDeleteCard={handleDeleteTask}
+            onDeleteColumn={handleDeleteColumn}
           />
         ))}
       </div>

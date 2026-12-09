@@ -23,7 +23,7 @@ export default memo(function TaskCard({ card, onDeleteCard }: CardProps) {
   };
 
   return (
-    <div className="border rounded-md p-1.5">
+    <div className="border rounded-md p-1.5 bg-mist-900">
       {edit ? (
         <>
           <form className="flex flex-col gap-0.5">
