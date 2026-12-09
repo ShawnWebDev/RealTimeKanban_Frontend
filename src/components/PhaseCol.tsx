@@ -1,4 +1,4 @@
-import React from "react";
+import { memo, useCallback } from "react";
 import TaskCard from "./TaskCard";
 import type { Column } from "../types/boardTypes";
 import MainButton from "./MainButton";
@@ -10,15 +10,16 @@ interface ColumnProps {
   onDeleteCard: (cardId: string, columnId: string) => void;
 }
 
-function PhaseCol({
+export default memo(function PhaseCol({
   isFirstPhase,
   column,
   onAddTask,
   onDeleteCard,
 }: ColumnProps) {
-  const handleDeleteCard = (cardId: string) => {
-    onDeleteCard(cardId, column.id);
-  };
+  const handleDeleteCard = useCallback(
+    (cardId: string) => onDeleteCard(cardId, column.id),
+    [onDeleteCard, column.id],
+  );
 
   return (
     <div className="flex flex-col gap-5 border border-cyan-700 p-1.5 rounded-md">
@@ -35,6 +36,4 @@ function PhaseCol({
       )}
     </div>
   );
-}
-
-export default React.memo(PhaseCol);
+});

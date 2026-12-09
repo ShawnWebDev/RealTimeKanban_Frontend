@@ -1,5 +1,5 @@
 import type { Card } from "../types/boardTypes";
-import React, { useState } from "react";
+import { memo, useState } from "react";
 import MainButton from "./MainButton";
 
 interface CardProps {
@@ -7,7 +7,7 @@ interface CardProps {
   onDeleteCard: (id: string) => void;
 }
 
-function TaskCard({ card, onDeleteCard }: CardProps) {
+export default memo(function TaskCard({ card, onDeleteCard }: CardProps) {
   const [edit, setEdit] = useState<boolean>(false);
   const [titleEdit, setTitleEdit] = useState<string>(card.title);
   const [descEdit, setDescEdit] = useState<string>(card.description);
@@ -63,6 +63,4 @@ function TaskCard({ card, onDeleteCard }: CardProps) {
       )}
     </div>
   );
-}
-
-export default React.memo(TaskCard);
+});
