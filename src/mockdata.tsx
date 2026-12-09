@@ -1,8 +1,15 @@
-import type { Column } from "./types/boardTypes";
+import type { Board, Column } from "./types/boardTypes";
+
+export const mockBoard: Board = {
+  id: "board_1",
+  title: "Board 1",
+  description: "Mockup of a Board data type.",
+};
 
 export const mockColumns: Column[] = [
   {
     id: "col_1",
+    boardId: mockBoard.id,
     title: "TO DO",
     cards: [
       {
@@ -20,6 +27,7 @@ export const mockColumns: Column[] = [
   },
   {
     id: "col_2",
+    boardId: mockBoard.id,
     title: "IN PROGRESS",
     cards: [
       {
@@ -36,11 +44,13 @@ export const mockColumns: Column[] = [
   },
   {
     id: "col_3",
+    boardId: mockBoard.id,
     title: "REVIEW",
     cards: [],
   },
   {
     id: "col_4",
+    boardId: mockBoard.id,
     title: "DONE",
     cards: [],
   },
