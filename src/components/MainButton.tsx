@@ -11,7 +11,7 @@ export default function MainButton({
 }: ButtonProps) {
   return (
     <button
-      className={`border border-lime-500 rounded-md p-1.5 cursor-pointer hover:bg-mist-900 ${classes}`}
+      className={`border-2 border-mist-600 rounded-md p-1.5 cursor-pointer bg-mist-600 hover:bg-mist-900 ${classes}`}
       onClick={action}
     >
       {children}

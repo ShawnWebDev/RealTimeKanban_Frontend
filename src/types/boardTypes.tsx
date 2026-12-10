@@ -6,6 +6,7 @@ export interface Card {
 
 export interface Column {
   id: string;
+  boardId: string;
   title: string;
   cards: Card[];
 }
@@ -13,4 +14,5 @@ export interface Column {
 export interface Board {
   id: string;
   title: string;
+  description: string;
 }
